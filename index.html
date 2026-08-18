@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>His Special Day is Coming</title>
+  
+  <!-- Font Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Background Music (Dioptimasi: preload="none" agar audio tidak membebankan loading awal) -->
+  <audio id="bg-music" loop preload="none">
+    <source src="assets/audio/bgm.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Canvas Efek Hati -->
+  <canvas id="heart-canvas"></canvas>
+
+  <!-- Content Landing Page -->
+  <div class="container">
+    <div class="subtitle-top">✦ MENGHITUNG HARI ✦</div>
+    
+    <h1 class="main-title">
+      His Special Day
+      <span>is Coming</span>
+    </h1>
+
+    <p class="subtitle-mid">Sesuatu yang spesial sedang menunggu untukmu 🤍</p>
+
+    <!-- Countdown Timer -->
+    <div class="countdown-grid">
+      <div class="time-box">
+        <div class="number" id="days">00</div>
+        <div class="label">HARI</div>
+      </div>
+      <div class="colon">:</div>
+      <div class="time-box">
+        <div class="number" id="hours">00</div>
+        <div class="label">JAM</div>
+      </div>
+      <div class="colon">:</div>
+      <div class="time-box">
+        <div class="number" id="minutes">00</div>
+        <div class="label">MENIT</div>
+      </div>
+      <div class="colon">:</div>
+      <div class="time-box">
+        <div class="number" id="seconds">00</div>
+        <div class="label">DETIK</div>
+      </div>
+    </div>
+
+    <p class="message-text">✨ Hari ini adalah hari spesialnya! ✨</p>
+    
+    <!-- Container Tombol Hadiah -->
+    <div class="button-wrapper">
+      <button class="btn-gift btn-locked" id="giftBtn" disabled>
+        <span class="btn-hover-bg"></span>
+        <span class="btn-text">🔒 Tunggu sampai waktunya</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tombol Musik / Music Player Widget (Pojok Kanan Bawah) -->
+  <div class="music-player-widget" id="musicToggle">
+    <div class="music-icon">🎵</div>
+    <span class="music-text">Play Music</span>
+  </div>
+
+  <!-- GSAP Library (Dioptimasi: ditambahkan defer agar tidak menghambat render HTML) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  
+  <!-- Custom JS -->
+  <script src="js/script.js" defer></script>
+  <script src="js/heart.js" defer></script>
+</body>
+</html> 

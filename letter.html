@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Gift For You 🤍</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&family=Sacramento&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Audio Background jika mau lanjut musik -->
+  <audio id="bg-music-2" loop autoplay>
+    <source src="assets/audio/bgm.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="heart-canvas"></canvas>
+
+  <!-- SECTION 1: TAMPILAN AWAL KADO KOTAK REALISTIS -->
+  <div class="gift-intro-screen" id="giftIntro">
+    
+    <div class="magic-gift-container" id="openGiftBtn">
+      <!-- Cahaya Aura di Belakang Kado -->
+      <div class="gift-glow-aura"></div>
+
+      <!-- Kotak Kado 3D -->
+      <div class="magic-gift-box">
+        <!-- Tutup Kado (Lid) -->
+        <div class="gift-lid-3d">
+          <div class="lid-top"></div>
+          <div class="ribbon-bow-3d">
+            <div class="bow-loop left"></div>
+            <div class="bow-loop right"></div>
+            <div class="bow-center"></div>
+          </div>
+          <div class="ribbon-stripe-v"></div>
+          <div class="ribbon-stripe-h"></div>
+        </div>
+
+        <!-- Pancaran Sinar Dalam Kotak (Muncul Pas Kebuka) -->
+        <div class="inner-light-burst"></div>
+
+        <!-- Badan Utama Kado (Body) -->
+        <div class="gift-body-3d">
+          <div class="ribbon-stripe-v"></div>
+          <div class="ribbon-stripe-h"></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="gift-intro-title">Ada hadiah untuk kamu!</h2>
+    <p class="gift-intro-sub">Tap / Klik kadonya buat buka kejutan ✦</p>
+  </div>
+
+  <!-- SECTION 2: SURAT PESAN SPESIAL (MUNCUL SETELAH KADO DIKLIK) -->
+  <div class="letter-container" id="letterContent">
+    <div class="letter-card">
+      <div class="letter-header">
+        <span>✦ HAPPY SPECIAL DAY ✦</span>
+      </div>
+
+      <h1 class="letter-title">Dear Special One,</h1>
+
+      <div class="letter-body">
+        <p>
+          Selamat hari spesial! Semoga di usia yang baru ini, setiap langkahmu selalu dipenuhi kebahagiaan, kedamaian, dan hal-hal baik yang tak henti-hentinya datang.
+        </p>
+        <p>
+          Terima kasih sudah menjadi sosok yang luar biasa dan selalu membawa senyuman.
+        </p>
+      </div>
+
+      <div class="letter-footer">
+        <p class="signature">With Love 🤍</p>
+
+        <!-- Tombol memakai class 'btn-back' murni dari style.css kamu -->
+        <a href="index.html" class="btn-back">↺ Kembali ke Countdown</a>
+        <a href="gallery.html" class="btn-back">Lihat Galeri ➔</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP & Canvas Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <script src="js/heart.js"></script>
+  <script src="js/letter.js"></script>
+</body>
+</html>
