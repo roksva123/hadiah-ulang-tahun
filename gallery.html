@@ -10,11 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&family=Sacramento&display=swap" rel="stylesheet">
 
-  <!-- CSS Utama -->
+  <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    /* Mengembalikan background estetik tanpa bikin lag */
     body {
       min-height: 100vh;
       background: radial-gradient(circle at 50% 30%, #1a2238 0%, #0d1117 70%, #05070a 100%) !important;
@@ -98,6 +97,11 @@
 </head>
 <body>
 
+  <!-- Audio penyesuai dari letter.html -->
+  <audio id="bg-music" loop preload="none">
+    <source src="assets/audio/bgm.mp3" type="audio/mpeg">
+  </audio>
+
   <div class="gallery-container">
     <div class="subtitle-top">✦ PHOTO GALLERY ✦</div>
     <h1 class="main-title">Sweet Moments</h1>
@@ -108,27 +112,22 @@
         <img class="polaroid-media" src="assets/images/foto1.jpg" alt="Foto 1">
         <div class="polaroid-caption">Memory #1</div>
       </div>
-
       <div class="polaroid-card">
         <img class="polaroid-media" src="assets/images/foto2.jpg" alt="Foto 2">
         <div class="polaroid-caption">Memory #2</div>
       </div>
-
       <div class="polaroid-card">
         <img class="polaroid-media" src="assets/images/foto3.jpg" alt="Foto 3">
         <div class="polaroid-caption">Memory #3</div>
       </div>
-
       <div class="polaroid-card">
         <img class="polaroid-media" src="assets/images/foto4.jpg" alt="Foto 4">
         <div class="polaroid-caption">Memory #4</div>
       </div>
-
       <div class="polaroid-card">
         <img class="polaroid-media" src="assets/images/foto5.jpg" alt="Foto 5">
         <div class="polaroid-caption">Memory #5</div>
       </div>
-
       <div class="polaroid-card">
         <img class="polaroid-media" src="assets/images/foto6.jpg" alt="Foto 6">
         <div class="polaroid-caption">Memory #6</div>
@@ -141,7 +140,64 @@
     </div>
   </div>
 
+  <div class="music-player-widget" id="musicToggle">
+    <div class="music-icon">🎵</div>
+    <span class="music-text">Play Music</span>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="js/gallery.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const bgMusic = document.getElementById('bg-music');
+      const musicWidget = document.getElementById('musicToggle');
+      const musicText = musicWidget ? musicWidget.querySelector('.music-text') : null;
+
+      if (bgMusic) {
+        const savedTime = parseFloat(localStorage.getItem('bgm_currentTime')) || 0;
+        const isPlayingSaved = localStorage.getItem('bgm_isPlaying') === 'true';
+
+        bgMusic.currentTime = savedTime;
+
+        if (isPlayingSaved) {
+          bgMusic.play().then(() => {
+            if (musicWidget) musicWidget.classList.add('playing');
+            if (musicText) musicText.innerText = 'Pause Music';
+          }).catch(err => {
+            console.log("Audio diblokir:", err);
+          });
+        }
+
+        bgMusic.addEventListener('timeupdate', () => {
+          localStorage.setItem('bgm_currentTime', bgMusic.currentTime);
+        });
+
+        if (musicWidget) {
+          musicWidget.addEventListener('click', () => {
+            if (bgMusic.paused) {
+              bgMusic.play();
+              musicWidget.classList.add('playing');
+              if (musicText) musicText.innerText = 'Pause Music';
+              localStorage.setItem('bgm_isPlaying', 'true');
+            } else {
+              bgMusic.pause();
+              musicWidget.classList.remove('playing');
+              if (musicText) musicText.innerText = 'Play Music';
+              localStorage.setItem('bgm_isPlaying', 'false');
+            }
+          });
+        }
+      }
+
+      document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (bgMusic) {
+            localStorage.setItem('bgm_currentTime', bgMusic.currentTime);
+            localStorage.setItem('bgm_isPlaying', !bgMusic.paused);
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>

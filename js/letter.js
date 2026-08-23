@@ -1,93 +1,133 @@
-const openGiftBtn = document.getElementById('openGiftBtn');
-const giftLid = document.querySelector('.gift-lid-3d');
-const lightBurst = document.querySelector('.inner-light-burst');
-const giftIntro = document.getElementById('giftIntro');
-const letterContent = document.getElementById('letterContent');
-const giftBox = document.querySelector('.magic-gift-box');
+document.addEventListener("DOMContentLoaded", () => {
+  // ==========================================
+  // 1. SINKRONISASI AUDIO MUSIK LATAR
+  // ==========================================
+  // Mencari tag <audio> (baik id 'bg-music' maupun 'bg-music-2')
+  const bgMusic = document.getElementById('bg-music-2') || document.getElementById('bg-music');
+  const musicWidget = document.getElementById('musicToggle');
+  const musicText = musicWidget ? musicWidget.querySelector('.music-text') : null;
 
-// Animasi Masuk Halaman
-gsap.from(".magic-gift-container", { scale: 0, opacity: 0, duration: 1.2, ease: "elastic.out(1, 0.5)" });
-gsap.from(".gift-intro-title", { opacity: 0, y: 20, duration: 0.8, delay: 0.4 });
-gsap.from(".gift-intro-sub", { opacity: 0, duration: 0.8, delay: 0.6 });
+  if (bgMusic) {
+    // Ambil posisi detik terakhir & status play dari memory browser
+    const savedTime = parseFloat(localStorage.getItem('bgm_currentTime')) || 0;
+    const isPlayingSaved = localStorage.getItem('bgm_isPlaying') === 'true';
 
-openGiftBtn.addEventListener('click', () => {
-  // Matikan animasi idle float
-  giftBox.style.animation = 'none';
+    // Setel posisi detik lagu
+    bgMusic.currentTime = savedTime;
 
-  // 1. Kado Membal Down Dulu (Efek Siap-siap Meledak)
-  gsap.to(giftBox, {
-    scaleY: 0.85,
-    scaleX: 1.15,
-    duration: 0.2,
-    ease: "power2.in",
-    onComplete: () => {
-
-      // 2. Tutup Kado Terlempar Ke Atas Rotasi 3D + Kado Membal Naik
-      gsap.to(giftBox, { scaleY: 1, scaleX: 1, duration: 0.3 });
-      
-      gsap.to(giftLid, {
-        y: -140,
-        x: 60,
-        rotation: 120,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out"
+    // Putar otomatis jika status sebelumnya adalah 'true' (menyala)
+    if (isPlayingSaved) {
+      bgMusic.play().then(() => {
+        if (musicWidget) musicWidget.classList.add('playing');
+        if (musicText) musicText.innerText = 'Pause Music';
+      }).catch(err => {
+        console.log("Autoplay dicegah browser, menunggu interaksi user:", err);
+        if (musicText) musicText.innerText = 'Play Music';
       });
+    }
 
-      // 3. Cahaya Dalam Kotak Memancar Keluar (Light Burst)
-      gsap.to(lightBurst, {
-        opacity: 1,
-        scale: 4,
-        duration: 0.6,
-        ease: "power2.out"
-      });
+    // Update detik lagu secara terus-menerus ke localStorage
+    bgMusic.addEventListener('timeupdate', () => {
+      localStorage.setItem('bgm_currentTime', bgMusic.currentTime);
+    });
 
-      // 4. Multi-Burst Confetti Gokil (Efek Kembang Api & Hati)
-      setTimeout(() => {
-        // Confetti Tengah
-        confetti({
-          particleCount: 100,
-          spread: 100,
-          origin: { y: 0.5 },
-          colors: ['#ff007f', '#ffffff', '#00d4ff', '#ffeb3b']
-        });
-
-        // Confetti Samping Kiri & Kanan
-        confetti({
-          particleCount: 50,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0 },
-          colors: ['#ff007f', '#ffffff']
-        });
-        confetti({
-          particleCount: 50,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1 },
-          colors: ['#00d4ff', '#ffffff']
-        });
-      }, 150);
-
-      // 5. Fade out layar kado & Munculkan Surat Spesial
-      gsap.to(giftIntro, {
-        opacity: 0,
-        scale: 0.85,
-        duration: 0.7,
-        delay: 0.5,
-        onComplete: () => {
-          giftIntro.style.display = "none";
-          
-          letterContent.style.display = "block";
-          gsap.to(letterContent, {
-            opacity: 1,
-            y: 0,
-            duration: 1.2,
-            ease: "power4.out"
+    // Kontrol Widget Musik (Jika ada widget di halaman)
+    if (musicWidget) {
+      musicWidget.addEventListener('click', () => {
+        if (bgMusic.paused) {
+          bgMusic.play().then(() => {
+            musicWidget.classList.add('playing');
+            if (musicText) musicText.innerText = 'Pause Music';
+            localStorage.setItem('bgm_isPlaying', 'true');
+          }).catch(err => {
+            console.log("Audio diblokir browser:", err);
           });
+        } else {
+          bgMusic.pause();
+          musicWidget.classList.remove('playing');
+          if (musicText) musicText.innerText = 'Play Music';
+          localStorage.setItem('bgm_isPlaying', 'false');
         }
       });
-
     }
+  }
+
+  // Simpan posisi musik tepat sebelum berpindah ke halaman lain (Link A)
+  document.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (bgMusic) {
+        localStorage.setItem('bgm_currentTime', bgMusic.currentTime);
+        localStorage.setItem('bgm_isPlaying', !bgMusic.paused);
+      }
+    });
   });
+
+  // ==========================================
+  // 2. INTERAKSI BUKA KADO & ANIMASI GSAP
+  // ==========================================
+  const giftIntro = document.getElementById('giftIntro');
+  const openGiftBtn = document.getElementById('openGiftBtn');
+  const letterContent = document.getElementById('letterContent');
+
+  if (openGiftBtn) {
+    openGiftBtn.addEventListener('click', () => {
+      // Pastikan audio berlanjut/berputar saat kado diklik (sebagai bentuk interaksi user)
+      if (bgMusic && bgMusic.paused) {
+        bgMusic.play().then(() => {
+          localStorage.setItem('bgm_isPlaying', 'true');
+          if (musicWidget) musicWidget.classList.add('playing');
+          if (musicText) musicText.innerText = 'Pause Music';
+        }).catch(err => console.log("Gagal memutar audio:", err));
+      }
+
+      // 1. Jalankan Efek Confetti
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+      }
+
+      // 2. Animasi Membuka Kado & Menampilkan Surat dengan GSAP
+      if (typeof gsap !== 'undefined') {
+        const timeline = gsap.timeline();
+
+        timeline
+          // Animasi tutup kado terangkat ke atas
+          .to(".gift-lid-3d", {
+            y: -120,
+            rotation: -15,
+            opacity: 0,
+            duration: 0.8,
+            ease: "back.in(1.7)"
+          })
+          // Cahaya dalam kado membesar
+          .to(".inner-light-burst", {
+            scale: 2,
+            opacity: 1,
+            duration: 0.4
+          }, "-=0.4")
+          // Sembunyikan layar kado
+          .to(giftIntro, {
+            opacity: 0,
+            duration: 0.5,
+            onComplete: () => {
+              giftIntro.style.display = 'none';
+              letterContent.style.display = 'block';
+            }
+          })
+          // Munculkan kartu surat dengan efek halus
+          .fromTo(letterContent, 
+            { opacity: 0, y: 30, scale: 0.95 },
+            { opacity: 1, y: 0, scale: 1, duration: 1, ease: "power3.out" }
+          );
+      } else {
+        // Fallback jika library GSAP gagal dimuat
+        giftIntro.style.display = 'none';
+        letterContent.style.display = 'block';
+        letterContent.style.opacity = '1';
+      }
+    });
+  }
 });
