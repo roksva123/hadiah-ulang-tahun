@@ -2,7 +2,7 @@
 // 1. SET WAKTU TARGET COUNTDOWN
 // ==========================================
 // Ubah tanggal, bulan, dan jam di bawah ini sesuai keinginanmu
-const TARGET_DATE_STRING = "August 10, 2026 00:00:00";
+const TARGET_DATE_STRING = "December  6, 2026 00:00:00";
 let targetDate = new Date(TARGET_DATE_STRING).getTime();
 
 const giftBtn = document.getElementById('giftBtn');
